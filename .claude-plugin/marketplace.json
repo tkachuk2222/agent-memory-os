@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "agent-memory-os",
-      "source": "./",
+      "source": "./plugins/agent-memory-os",
       "description": "Shared project knowledge, onboarding and evidence-based reviews for Claude Code and Codex."
     }
   ]

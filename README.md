@@ -10,7 +10,7 @@ That's the kind of answer a new session should be able to give. [Try the fiction
 
 ## Get started
 
-You need Python 3.10+ and at least one of [Codex](https://developers.openai.com/codex/skills/) or [Claude Code](https://code.claude.com/docs/en/skills). The installer uses only the Python standard library. No hosted memory service or separate model key is required.
+Use [Claude Code](https://code.claude.com/docs/en/skills) with the Markdown plugin, or set up project-local skills for [Codex](https://developers.openai.com/codex/skills/) and Claude Code using Python 3.10+. No hosted memory service or separate model key is required.
 
 ### Claude Code plugin
 
@@ -21,9 +21,9 @@ Install the plugin from this repository's marketplace in Claude Code.
 /plugin install agent-memory-os@agent-memory-os
 ```
 
-In the project you want to onboard, open a fresh Claude Code session and run **`/agent-memory-os:memory-init`**. For a shared project, add “Set up both Claude Code and Codex in dual mode.” For one agent, solo mode is the default.
+In your project, open a fresh Claude Code session and run **`/agent-memory-os:onboard`**. For a shared project, add “Set up both Claude Code and Codex in dual mode.” For one agent, solo mode is the default.
 
-The plugin supplies the onboarding skill. When you request setup, Claude previews the paths and can run the bundled local Python installer within the permissions you grant. Ask for a preview only if you want to review the plan before any writes. Setup adds seven project skills including a project-local copy of onboarding, so collaborators can use the short commands below. The installer uses no network, accounts or telemetry. Your assistant may process project files and answers under your provider's settings. [Privacy and data handling](PRIVACY.md).
+The [plugin](plugins/agent-memory-os/README.md) includes seven skills and no Python or hooks. Claude writes the shared Markdown directly after approval. Use the prefix `/agent-memory-os:` for its commands, such as `/agent-memory-os:memory-audit`. Codex can read the same project memory through AGENTS.md. The shorter commands in the table below come from the project-local installation methods. [Privacy and data handling](PRIVACY.md).
 
 Choose just one setup method. If you already use the project skills, you can keep using them without the plugin.
 
@@ -110,7 +110,7 @@ For a dual review, run `memory-review` in each client with the same base, head a
 - The Python installer rejects symbolic links and junctions on managed paths, competing skill contents and unrecognized memory indexes. Review conflicts manually. If both clients share a linked instruction file, install for its real owner first and review how the other client imports it.
 - Repeating `init` preserves existing pages and saved mode. Keep the index marker and required links. Each file is written separately. Avoid concurrent edits.
 - If setup stops partway through writing pages, review the diff and rerun with the same options. The interview asks only about missing pages. Supply `--answers` to restore missing pages from saved answers. On Unix, use a filesystem that supports hard links for exclusive file creation.
-- Updating the plugin does not update project skills. If the bundled files differ, `init` and `check` stop. Compare the new bundle against installed copies under `.agents/skills/` and `.claude/skills/` and merge customizations deliberately. To uninstall, remove only the added instruction blocks and installed skill files identified in your setup diff. Keep your memory pages or archive them separately.
+- Updating the plugin does not update project skills. The Python installer stops on conflicting skill contents or unrecognized memory layouts. Compare versions and merge customizations deliberately. To uninstall the project skills, remove only the added instruction blocks and files identified in your setup diff. Keep your memory pages or archive them separately.
 
 ## Development
 
