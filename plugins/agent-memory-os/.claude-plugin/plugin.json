@@ -1,7 +1,7 @@
 {
   "name": "agent-memory-os",
   "displayName": "Agent Memory OS",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Give fresh Claude Code and Codex sessions shared project context. Capture decisions, trace shipped features and hand off work in Git.",
   "author": {
     "name": "tkachuk2222",

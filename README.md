@@ -23,7 +23,7 @@ Install the plugin from this repository's marketplace in Claude Code.
 
 In your project, open a fresh Claude Code session and run **`/agent-memory-os:onboard`**. For a shared project, add “Set up both Claude Code and Codex in dual mode.” For one agent, solo mode is the default.
 
-The [plugin](plugins/agent-memory-os/README.md) includes seven skills and no Python or hooks. Claude writes the shared Markdown directly after approval. Use the prefix `/agent-memory-os:` for its commands, such as `/agent-memory-os:memory-audit`. Codex can read the same project memory through AGENTS.md. The shorter commands in the table below come from the project-local installation methods. [Privacy and data handling](PRIVACY.md).
+The [plugin](plugins/agent-memory-os/README.md) includes seven skills and no Python or hooks. After approval, Claude writes Markdown under `docs/memory/` and leaves project instructions unchanged. To resume in either client, ask it to read `docs/memory/INDEX.md`. Use the prefix `/agent-memory-os:` for plugin commands, such as `/agent-memory-os:memory-audit`. For automatic startup guidance and the shorter commands below, choose a project-local setup method from the start. [Privacy and data handling](PRIVACY.md).
 
 Choose just one setup method. If you already use the project skills, you can keep using them without the plugin.
 
@@ -69,7 +69,7 @@ The local wizard asks nine skippable questions, previews changes and waits for c
 
 ## Where the memory lives
 
-The installer adds a small marked block to [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) and [CLAUDE.md](https://code.claude.com/docs/en/memory) for the selected clients. Both point to **the same Markdown files**. Each session starts with shared context, then follows the index to the relevant topics.
+The project-local Python installer adds a small marked block to [AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) and [CLAUDE.md](https://code.claude.com/docs/en/memory) for the selected clients. Both point to **the same Markdown files**. The standalone plugin leaves those instructions alone. In either workflow, start with shared context, then follow the index to the relevant topics.
 
 ```text
 docs/memory/

@@ -2,7 +2,7 @@
 
 Agent Memory OS is a set of instructions and a local Python installer. It includes no hosted backend, analytics, tracking, remote MCP server, automatic execution hooks or account sign-in. The publisher receives no project data from the installer.
 
-The Claude Code plugin under `plugins/agent-memory-os` contains Markdown instructions and no installer. On request, Claude can create or update memory and instruction files directly. The Python installer is distributed separately for project-local setup.
+The Claude Code plugin under `plugins/agent-memory-os` contains Markdown instructions and no installer. On request, Claude can create or update memory under `docs/memory/`. The Python installer is distributed separately for project-local setup and can also add project instructions.
 
 ## What the installer reads and writes
 

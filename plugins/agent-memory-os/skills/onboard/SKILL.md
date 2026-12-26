@@ -30,6 +30,6 @@ Use the following paths relative to `docs/memory/`. Keep a single authoritative 
 - `decisions/INDEX.md` records reasoning and conditions for revisiting decisions. `experiments/INDEX.md` records method, sample, results and limitations, including negative findings.
 - `inventory.md` lists relevant safe evidence paths and what remains unchecked. `handoff.md` summarizes unfinished work, verified progress and the next step.
 
-Add a concise project instruction in CLAUDE.md and, if requested, AGENTS.md. Respect any active overrides and existing imports. Link to shared context and the index, ask future sessions to load relevant topics only and check facts against evidence, and require permission before edits or sharing. Use relative paths from each file. Preserve existing instructions and avoid duplicate blocks. Do not install additional skills, modify product code, commit or publish.
+Write only under `docs/memory/`. Leave project instructions, configuration and source code unchanged. Do not commit or publish. Give the user a short prompt in chat for the next session to open the index, read shared context and verify the relevant topic against the evidence. Never claim a new session automatically loads the handbook.
 
 Check the diff, link targets and remaining contradictions. Return a short product brief, up to three unknowns, what changed and one question for a fresh session to answer. Repeating the task with the same evidence should leave all content and dates untouched.
