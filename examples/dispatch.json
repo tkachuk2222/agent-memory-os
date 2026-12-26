@@ -1,0 +1,11 @@
+{
+  "name": "Dispatch Desk",
+  "vision": "Help local courier teams assign pickups without phone tag.",
+  "customers": "Dispatch managers buy it. Drivers use it. Solo couriers are a poor fit.",
+  "pricing": "New teams pay per active driver. Early pilots keep a flat fee through their existing contract.",
+  "competitors": "Shared spreadsheets and group chats. Dispatchers want a single owner for each pickup.",
+  "features": "A dispatcher can assign a pickup. Drivers join by invitation. Self-service sign-up is disabled.",
+  "roadmap": "Next up is route export. Public sign-up is deferred until abuse prevention is ready.",
+  "architecture": "A web dashboard and a worker share a relational database.",
+  "constraints": "Check invite access before promising public registration. Never store driver contact details here."
+}
