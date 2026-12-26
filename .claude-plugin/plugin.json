@@ -1,0 +1,24 @@
+{
+  "name": "agent-memory-os",
+  "displayName": "Agent Memory OS",
+  "version": "1.0.0",
+  "description": "Give fresh Claude Code and Codex sessions shared project context. Capture decisions, trace shipped features and hand off work in Git.",
+  "author": {
+    "name": "tkachuk2222",
+    "url": "https://github.com/tkachuk2222"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/tkachuk2222/agent-memory-os",
+  "repository": "https://github.com/tkachuk2222/agent-memory-os",
+  "icon": "./assets/agent-memory.png",
+  "documentationUrl": "https://github.com/tkachuk2222/agent-memory-os#readme",
+  "supportUrl": "https://github.com/tkachuk2222/agent-memory-os/issues",
+  "privacyPolicyUrl": "https://github.com/tkachuk2222/agent-memory-os/blob/main/PRIVACY.md",
+  "keywords": [
+    "memory",
+    "handoff",
+    "project-context",
+    "decisions",
+    "codex"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "agent-memory-os",
+  "metadata": {
+    "description": "Onboard Claude Code and Codex with project memory stored in your repository."
+  },
+  "owner": {
+    "name": "tkachuk2222"
+  },
+  "plugins": [
+    {
+      "name": "agent-memory-os",
+      "source": "./",
+      "description": "Shared project knowledge, onboarding and evidence-based reviews for Claude Code and Codex."
+    }
+  ]
+}
