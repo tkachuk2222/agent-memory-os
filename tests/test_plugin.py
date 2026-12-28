@@ -1,5 +1,6 @@
 """Keep the script-free Claude plugin consistent with the local workflows."""
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,48 @@ PLUGIN = ROOT / "plugins/agent-memory-os"
 
 
 class PluginTests(unittest.TestCase):
+    def component(self, folder, name):
+        source = (PLUGIN / folder / f"{name}.md").read_text(encoding="utf-8")
+        self.assertTrue(source.startswith("---\n"), name)
+        metadata, body = source[4:].split("\n---\n", 1)
+        fields = {}
+        for line in metadata.splitlines():
+            key, value = line.split(": ", 1)
+            self.assertNotIn(key, fields, name)
+            fields[key] = value
+        self.assertTrue(fields["description"].strip(), name)
+        self.assertTrue(body.strip(), name)
+        return fields, body
+
+    def test_explicit_commands_reference_bundled_components(self):
+        expected = {
+            "setup-memory": {"onboard"},
+            "review-project": {"memory-review", "memory-audit", "memory-cross-review",
+                               "behavior-reviewer", "memory-reviewer", "cross-reviewer"},
+            "end-session": {"memory-handoff", "memory-sync", "memory-remember"},
+        }
+        self.assertEqual({p.stem for p in (PLUGIN / "commands").rglob("*.md")}, set(expected))
+        for name, targets in expected.items():
+            fields, body = self.component("commands", name)
+            self.assertEqual(fields, {"description": fields["description"],
+                                      "disable-model-invocation": "true"})
+            self.assertIn("$ARGUMENTS", body)
+            self.assertEqual(set(re.findall(r"agent-memory-os:([a-z-]+)", body)), targets)
+            for target in targets:
+                self.assertTrue((PLUGIN / "skills" / target / "SKILL.md").is_file()
+                                or (PLUGIN / "agents" / f"{target}.md").is_file(), target)
+            for folder in (ROOT, PLUGIN):
+                self.assertIn(f"/agent-memory-os:{name}", (folder / "README.md").read_text(encoding="utf-8"))
+
+    def test_specialists_have_only_file_read_and_search_tools(self):
+        names = {"behavior-reviewer", "memory-reviewer", "cross-reviewer"}
+        self.assertEqual({p.stem for p in (PLUGIN / "agents").rglob("*.md")}, names)
+        for name in names:
+            fields, body = self.component("agents", name)
+            self.assertEqual(fields, {"name": name, "description": fields["description"],
+                                      "tools": "Read, Glob, Grep"})
+            self.assertIn("read-only", body)
+
     def test_marketplace_targets_the_packaged_skill_set(self):
         manifest = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         catalog = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))

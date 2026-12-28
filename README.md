@@ -21,9 +21,15 @@ Install the plugin from this repository's marketplace in Claude Code.
 /plugin install agent-memory-os@agent-memory-os
 ```
 
-In your project, open a fresh Claude Code session and run **`/agent-memory-os:onboard`**. For a shared project, add “Set up both Claude Code and Codex in dual mode.” For one agent, solo mode is the default.
+In your project, open a fresh Claude Code session. The [plugin](plugins/agent-memory-os/README.md) includes seven skills, three commands and three read-only reviewers. It requires no Python or hooks.
 
-The [plugin](plugins/agent-memory-os/README.md) includes seven skills and no Python or hooks. After approval, Claude writes Markdown under `docs/memory/` and leaves project instructions unchanged. To resume in either client, ask it to read `docs/memory/INDEX.md`. Use the prefix `/agent-memory-os:` for plugin commands, such as `/agent-memory-os:memory-audit`. For automatic startup guidance and the shorter commands below, choose a project-local setup method from the start. [Privacy and data handling](PRIVACY.md).
+| Claude Code command | Example request |
+| --- | --- |
+| `/agent-memory-os:setup-memory` | Set up both clients. Trace the checkout flow and preview the handbook. |
+| `/agent-memory-os:review-project` | Review the pending change in multi mode. I authorize the three plugin reviewers to inspect the relevant public files. |
+| `/agent-memory-os:end-session` | Save the checkpoint and give me a prompt for tomorrow. |
+
+Solo is the default. Multi mode can use two independent first reviewers and a third to check the reports against the sources. The plugin does not start Codex. Dual mode needs a separate authorized review from the other client. After approval, Claude writes Markdown under `docs/memory/` and leaves project instructions unchanged. To resume in either client, ask it to read `docs/memory/INDEX.md`. The original `/agent-memory-os:onboard` skill remains available. For automatic startup guidance and the shorter commands below, choose a project-local setup method from the start. [Privacy and data handling](PRIVACY.md).
 
 Choose just one setup method. If you already use the project skills, you can keep using them without the plugin.
 

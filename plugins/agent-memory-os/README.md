@@ -2,17 +2,31 @@
 
 Give a new session the context to answer **“Can we promise this feature to a customer today?”** Claude compares product decisions with tests, implementation and rollout evidence. It keeps business rules, exceptions and handoffs in a small set of Markdown files that your team can review in Git.
 
-## First session
+## Three commands for a project
 
-Open a project and ask Claude to use the onboarding skill.
+Run these in Claude Code. The text after the command is optional.
 
-> Use onboard to trace one user journey. Show where the README disagrees with the code. Ask only about missing facts. Preview the changes before writing.
+- `/agent-memory-os:setup-memory Trace checkout and preview the handbook.` Uses **onboard** to gather missing facts and ask before writing. Checks the handbook paths and supplies a prompt for a fresh session.
+- `/agent-memory-os:review-project Check the trial limits in my pending changes.` Returns evidence, disagreements and a verdict in chat. Without an explicit target, it checks branch commits and pending edits. With no changes, it can audit a documented promise.
+- `/agent-memory-os:end-session Save my checkpoint.` Preserves progress and gives you a restart prompt. Without explicit save permission the checkpoint stays in chat.
 
-Solo mode works with Claude alone. Dual and multi modes record your preference for independent reviews. The handbook can also be read by Codex. To resume in either client, start a new session with this prompt.
+## Reviewers
+
+Solo mode reviews directly by default. Dual mode compares independent Claude Code and Codex reports when available. The plugin does not launch another client. Multi mode adds specialists to a whole-change pass when you authorize them.
+
+> /agent-memory-os:review-project Use multi mode. I authorize the three plugin reviewers to read the public checkout example and compare their findings.
+
+1. **behavior-reviewer** checks the user journey, exceptions and regression risks.
+2. **memory-reviewer** independently checks what the next session could misunderstand.
+3. **cross-reviewer** receives the completed reports and checks disputed claims against the sources.
+
+The three reviewers can read and search files. They cannot run tests or edit files. The coordinating session supplies permitted changes and baseline excerpts. Missing reviewers and unresolved questions are reported. Additional reviews can use more of your Claude allowance.
+
+To resume in Claude Code or Codex, start a new session with this prompt.
 
 > Read docs/memory/INDEX.md and the relevant topic. Which features can we promise today? Cite the evidence and note any rollout gaps.
 
-## Next session
+## Other skills
 
 - **memory-audit** · Check for unsupported promises, stale facts and contradictory guidance.
 - **memory-remember** · Save a decision, the alternatives you rejected and when to revisit it.
